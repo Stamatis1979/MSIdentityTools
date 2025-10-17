@@ -6,6 +6,8 @@ param (
 
 BeforeDiscovery {
     $PSModule = Import-Module $ModulePath -Force -PassThru -ErrorAction SilentlyContinue
+    # Use the variable by creating test data from it
+    $script:ExportedFunctions = $PSModule.ExportedFunctions.Values
 }
 
 BeforeAll {
@@ -52,7 +54,7 @@ Describe 'MSIdentityTools' -Tag 'Common' {
         $PSModule.ProjectUri | Should -Not -BeNullOrEmpty
     }
 
-}
+Describe '<_.Name>' -ForEach $script:ExportedFunctions -Tag 'Common' {
 
 Describe '<_.Name>' -ForEach $PSModule.ExportedFunctions.Values -Tag 'Common' {
 
